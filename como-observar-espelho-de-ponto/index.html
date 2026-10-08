@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Como Observar o Espelho de Ponto - Guia para Chefes</title>
+<meta name="description" content="Manual simples para chefes: como ler Total Banco de Horas Mensal, Total Banco de Horas, Hora Extra e Hora Falta no espelho de ponto.">
+<style>
+  :root{
+    --primary:#0d47a1; --primary-light:#1976d2; --primary-dark:#0a2e6b;
+    --accent:#00bfa5; --accent-light:#e0f2f1; --bg:#f4f7fb; --card:#ffffff;
+    --text:#1e2a3a; --muted:#5f6b7a; --border:#e3e8ef;
+    --success:#2e7d32; --warning:#ef6c00; --danger:#c62828;
+    --radius:16px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
+  .header{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-light) 100%);color:#fff;padding:48px 20px 64px;text-align:center;position:relative;overflow:hidden}
+  .header::before{content:'';position:absolute;top:-60px;right:-60px;width:280px;height:280px;background:rgba(255,255,255,.08);border-radius:50%}
+  .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.18);padding:8px 16px;border-radius:100px;font-size:13px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;margin-bottom:18px}
+  .header h1{font-size:clamp(26px,5vw,38px);font-weight:800;line-height:1.2;max-width:820px;margin:0 auto 14px}
+  .header p{font-size:clamp(15px,2.5vw,18px);opacity:.93;max-width:700px;margin:0 auto 28px}
+  .header-stats{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+  .stat{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 18px;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+  .stat span{font-size:20px}
+  .progress-wrap{position:sticky;top:0;z-index:99;height:4px;background:var(--border)}
+  .progress-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--primary-light));transition:width .2s ease}
+  .container{max-width:980px;margin:0 auto;padding:0 20px}
+  .intro{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:28px;margin:-32px auto 32px;position:relative;z-index:10;box-shadow:0 12px 32px rgba(13,71,161,.10)}
+  .intro h2{font-size:18px;margin-bottom:8px;color:var(--primary)}
+  .intro p{color:var(--muted);font-size:14.5px}
+  .intro-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .chip{background:var(--accent-light);color:#00695c;padding:7px 12px;border-radius:100px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
+  .steps{display:flex;flex-direction:column;gap:28px;padding:10px 0 20px}
+  .step{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+  .step-content{padding:28px}
+  .step-number{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .num{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff;background:linear-gradient(135deg,var(--primary),var(--primary-light));box-shadow:0 6px 16px rgba(13,71,161,.30);flex-shrink:0}
+  .step-label{font-size:12px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--primary-light)}
+  .step-content h3{font-size:20px;line-height:1.3;margin:6px 0 10px}
+  .step-content p,.step-content li{color:var(--muted);font-size:14.8px}
+  .step-content ul{margin:12px 0 0 18px;display:flex;flex-direction:column;gap:6px}
+  .highlight{background:linear-gradient(135deg,#e3f2fd,#e0f2f1);border-left:4px solid var(--primary-light);padding:12px 14px;border-radius:10px;margin-top:16px;font-size:13.8px;color:#0d2a54;display:flex;gap:10px;align-items:flex-start}
+  .warn{background:linear-gradient(135deg,#fff8e1,#fbe9e7);border-left:4px solid var(--warning)}
+  .danger{background:linear-gradient(135deg,#ffebee,#fce4ec);border-left:4px solid var(--danger)}
+  .success{background:linear-gradient(135deg,#e8f5e9,#e0f2f1);border-left:4px solid var(--success)}
+  .step-media{background:#eef2f7;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+  .step-media img{width:100%;height:auto;max-height:420px;object-fit:contain;border-radius:12px;border:1px solid var(--border);background:#fff;box-shadow:0 10px 30px rgba(0,0,0,.12);cursor:zoom-in;transition:transform .3s}
+  .step-media img:hover{transform:scale(1.01)}
+  .img-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+  .img-row img{max-height:260px}
+  @media(max-width:700px){.img-row{grid-template-columns:1fr}}
+  .zoom-hint{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.4px}
+  .calc-box{background:#0d47a1;color:#fff;border-radius:12px;padding:18px;margin-top:16px;text-align:center}
+  .calc-box .formula{font-size:clamp(18px,4vw,26px);font-weight:800;letter-spacing:.5px}
+  .calc-box .formula .neg{color:#ffab91}
+  .calc-box small{opacity:.85;font-size:13px}
+  .value-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px}
+  .vcard{background:#f8f9fc;border:2px solid var(--border);border-radius:12px;padding:12px;text-align:center}
+  .vcard b{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+  .vcard span{font-size:22px;font-weight:800}
+  .vcard.red{border-color:#ef9a9a;background:#ffebee}.vcard.red span{color:var(--danger)}
+  .vcard.blue{border-color:#90caf9;background:#e3f2fd}.vcard.blue span{color:var(--primary)}
+  .resumo{margin:36px 0;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.06)}
+  .resumo-head{background:linear-gradient(135deg,#0d47a1,#1565c0);color:#fff;padding:22px 26px;display:flex;align-items:center;gap:14px}
+  .table-wrap{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;min-width:560px}
+  th{text-align:left;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);padding:14px 18px;background:#f8f9fc;border-bottom:1px solid var(--border)}
+  td{padding:16px 18px;border-bottom:1px solid #eef2f7;font-size:14px}
+  tr:last-child td{border-bottom:none}
+  .tag{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:100px;font-size:12px;font-weight:700}
+  .tag-blue{background:#e3f2fd;color:#0d47a1}.tag-green{background:#e8f5e9;color:#2e7d32}.tag-orange{background:#fff3e0;color:#ef6c00}.tag-red{background:#ffebee;color:#c62828}.tag-gray{background:#f1f3f6;color:#455a64}
+  .faq{margin:36px 0}.faq h2{text-align:center;font-size:24px;margin-bottom:8px}
+  .faq-sub{text-align:center;color:var(--muted);font-size:14.5px;margin-bottom:22px}
+  .accordion{display:flex;flex-direction:column;gap:12px}
+  .acc-item{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+  .acc-item.active{box-shadow:0 10px 28px rgba(0,0,0,.08);border-color:#cbd6ea}
+  .acc-btn{width:100%;text-align:left;background:none;border:none;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;font-size:15px;font-weight:700;color:var(--text)}
+  .acc-btn span:last-child{width:32px;height:32px;border-radius:50%;background:#eef2f7;display:grid;place-items:center;flex-shrink:0;transition:transform .3s}
+  .acc-item.active .acc-btn span:last-child{transform:rotate(180deg);background:var(--primary);color:#fff}
+  .acc-panel{max-height:0;overflow:hidden;transition:max-height .35s ease}
+  .acc-panel-inner{padding:0 20px 18px;color:var(--muted);font-size:14.5px;line-height:1.6}
+  .cta-final{background:linear-gradient(135deg,var(--primary) 0%,#1565c0 50%,#00acc1 100%);color:#fff;border-radius:var(--radius);padding:32px 24px;text-align:center;margin:36px 0;position:relative;overflow:hidden}
+  .cta-final h3{font-size:22px;margin-bottom:8px}
+  .cta-final p{opacity:.92;font-size:14.5px;max-width:640px;margin:0 auto 18px}
+  .btn-white{background:#fff;color:var(--primary);border:none;padding:14px 24px;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+  .modal{position:fixed;inset:0;background:rgba(12,22,36,.78);display:none;align-items:center;justify-content:center;padding:20px;z-index:999}
+  .modal.open{display:flex}
+  .modal img{max-width:min(1100px,95vw);max-height:88vh;border-radius:14px;background:#fff}
+  .modal-close{position:fixed;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:none;background:#fff;font-size:22px;cursor:pointer}
+  .footer{text-align:center;padding:28px 20px 36px;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+
+<div class="progress-wrap"><div class="progress-bar" id="progress"></div></div>
+
+<header class="header">
+  <div class="badge">✦ Guia oficial para chefes</div>
+  <h1>Como observar o espelho de ponto</h1>
+  <p>Manual simples para <strong>chefias</strong>: onde olhar, o que cada total significa e o que observar <strong>antes de lançar variáveis no fechamento</strong>.</p>
+  <div class="header-stats">
+    <div class="stat"><span>⏱️</span> 5 minutos</div>
+    <div class="stat"><span>👁️</span> 100% visual</div>
+    <div class="stat"><span>🎯</span> Foco no fechamento</div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="intro">
+    <h2>✅ O que este manual resolve</h2>
+    <p>Estes campos são importantes para <strong>apuração das horas mensais dentro da frequência</strong> e para <strong>lançamento de variáveis no fechamento</strong>. Seguindo este guia você não confunde Hora Extra com saldo real do banco.</p>
+    <div class="intro-list">
+      <div class="chip">📊 Total Mensal x Total Banco</div>
+      <div class="chip">❄️ Dia congelado</div>
+      <div class="chip">💰 Regra do pagamento</div>
+      <div class="chip">⚠️ Truque do 1 minuto</div>
+    </div>
+  </section>
+
+  <section class="steps">
+
+    <!-- PASSO 1 -->
+    <article class="step">
+      <div class="step-content">
+        <div class="step-number"><div class="num">1</div><span class="step-label">Visão geral</span></div>
+        <h3>Onde ficam os totais: de Hora Normal até Total Banco de Horas Mensal</h3>
+        <p>No rodapé do espelho existe uma barra de totais. É ali que você confere tudo. Da esquerda para a direita:</p>
+        <ul>
+          <li><strong>Hora Normal, Noturna, Aula, Trabalhada</strong> — jornada cumprida</li>
+          <li><strong>Hora Extra / Hora Falta</strong> — o que foi feito a mais ou a menos <em>naquela frequência</em></li>
+          <li><strong>Adicional Noturno / Vale Alimentação</strong> — outros eventos</li>
+          <li><strong>Total Banco de Horas</strong> — saldo acumulado do servidor (2ª coluna da direita para a esquerda)</li>
+          <li><strong>Total Banco de Horas Mensal</strong> — resultado <em>só do mês</em> (última coluna da direita)</li>
+        </ul>
+        <div class="highlight">💡 <span><strong>Para chefes:</strong> os dois campos mais importantes são os <strong>dois últimos da direita</strong>. Todo o resto serve de apoio.</span></div>
+      </div>
+      <div class="step-media">
+        <img src="imagens/01-barra-totais.png" alt="Barra de totais do espelho de ponto" onclick="openModal(this.src)">
+        <div class="zoom-hint">🔍 Clique para ampliar</div>
+      </div>
+    </article>
+
+    <!-- PASSO 2 -->
+    <article class="step">
+      <div class="step-content">
+        <div class="step-number"><div class="num">2</div><span class="step-label">Campo 1 — o mais importante</span></div>
+        <h3>Total Banco de Horas Mensal: o último da direita</h3>
+        <p>Este campo é a <strong>apuração das horas positivas menos as horas negativas dentro daquela frequência</strong>.</p>
+        <div class="value-cards">
+          <div class="vcard blue"><b>Hora Extra</b><span>01:36</span></div>
+          <div class="vcard red"><b>Hora Falta</b><span>07:20</span></div>
+          <div class="vcard red"><b>Total Mensal</b><span>-05:44</span></div>
+        </div>
+        <div class="calc-box">
+          <div class="formula">01:36 <span class="neg">− 07:20</span> = −05:44</div>
+          <small>Hora extra gerada a mais, menos o desconto de horas = Total Banco de Horas Mensal</small>
+        </div>
+        <div class="highlight warn">⚠️ <span><strong>Atenção:</strong> se a frequência <strong>ainda não foi fechada e a folha ainda não foi calculada</strong>, essa apuração <strong>não aparece</strong> (fica zerada). As horas do espelho só são apuradas <strong>após o cálculo do espelho + cálculo da folha</strong>.</span></div>
+      </div>
+      <div class="step-media">
+        <img src="imagens/02-destaque-mensal.png" alt="Destaque Total Banco de Horas Mensal" onclick="openModal(this.src)">
+        <div class="img-row">
+          <img src="imagens/03-recorte-mensal.png" alt="Recorte ampliado Total Mensal -05:44" onclick="openModal(this.src)">
+          <img src="imagens/07-recorte-extra-falta.png" alt="Recorte Hora Extra 01:36 e Hora Falta 07:20" onclick="openModal(this.src)">
+        </div>
+        <div class="zoom-hint">🔍 Recortes: observe somente a informação comentada</div>
+      </div>
+    </article>
+
+    <!-- PASSO 3 -->
+    <article class="step">
+      <div class="step-content">
+        <div class="step-number"><div class="num">3</div><span class="step-label">Por que às vezes já tem saldo?</span></div>
+        <h3>O dia congelado: quando o saldo aparece antes do fechamento</h3>
+        <p>Existe uma exceção. O saldo pode aparecer <strong>mesmo antes do fechamento e do novo cálculo</strong> quando:</p>
+        <ul>
+          <li>O servidor teve <strong>desconto de horas com justificativa lançada no dia</strong>, ou <strong>inclusão de marcação</strong>;</li>
+          <li><strong>E</strong> aquele servidor <strong>já foi calculado na folha de pagamento</strong>.</li>
+        </ul>
+        <p><strong>Por que isso ocorre?</strong> Quando é feita manutenção com justificativa, o dia fica com as <strong>manutenções congeladas</strong> — seja para desconto ou para incluir batida. Dia congelado não é sobrescrito por um novo encaixe.</p>
+        <div class="highlight">❄️ <span><strong>Regra:</strong> só encaixe de batida não gera hora para apurar (cálculo retorna 0). Mas se o dia está <strong>congelado por justificativa</strong> e a folha é calculada antes do fechamento, <strong>essas horas congeladas são apuradas na hora</strong>.</span></div>
+        <p style="margin-top:10px">Isso reflete nos dois lugares: no <strong>saldo mensal do espelho</strong> e no <strong>Total Banco de Horas</strong> (2ª informação da direita para a esquerda).</p>
+      </div>
+      <div class="step-media">
+        <img src="imagens/08-colunas-congeladas.png" alt="Colunas congeladas do espelho de ponto - manutenção congelada" onclick="openModal(this.src)">
+        <div class="zoom-hint">🔍 Mensagem do sistema: batidas congeladas não são sobrescritas</div>
+      </div>
+    </article>
+
+    <!-- PASSO 4 -->
+    <article class="step">
+      <div class="step-content">
+        <div class="step-number"><div class="num">4</div><span class="step-label">Exemplo real do espelho</span></div>
+        <h3>Entenda os números: −05h44 / 10h09 / 07h20 / 01h36</h3>
+        <div class="value-cards">
+          <div class="vcard red"><b>Total Mensal</b><span>-05:44</span></div>
+          <div class="vcard blue"><b>Total Banco</b><span>10:09</span></div>
+          <div class="vcard"><b>Hora Falta</b><span>07:20</span></div>
+          <div class="vcard"><b>Hora Extra</b><span>01:36</span></div>
+        </div>
+        <ul>
+          <li><strong>25/09 — Desconto de Horas:</strong> 07:20 de falta, dia com manutenção e congelado.</li>
+          <li><strong>29/09 — Inclusão de marcação:</strong> 07:04 às 16:00, gerando 01:36 de extra, dia também congelado.</li>
+          <li>Depois foi feito <strong>cálculo da folha ou do usuário</strong>, por isso as horas foram apuradas mesmo com a frequência aberta.</li>
+        </ul>
+        <div class="highlight">💡 <span><strong>Conta do mensal:</strong> 01:36 (extra) − 07:20 (falta) = <strong>−05:44</strong>. Simples assim.</span></div>
+      </div>
+      <div class="step-media">
+        <img src="imagens/09-dias-manutencao.png" alt="Dias 25/09 com desconto e 29/09 com hora extra" onclick="openModal(this.src)">
+        <img src="imagens/04-destaque-total-banco.png" alt="Destaque Total Banco de Horas 10:09" onclick="openModal(this.src)">
+        <div class="zoom-hint">🔍 Acima: os dois dias com manutenção que congelaram e apuraram</div>
+      </div>
+    </article>
+
+    <!-- PASSO 5 -->
+    <article class="step">
+      <div class="step-content">
+        <div class="step-number"><div class="num">5</div><span class="step-label">Evento atípico — não é regra</span></div>
+        <h3>Quando a folha é calculada antes do fechamento?</h3>
+        <p>Em alguns casos é feito um <strong>cálculo integral da folha antes do fechamento</strong>, mas isso é <strong>atípico — não é regra</strong>. É mais comum que <strong>não apareça</strong> saldo do que apareça.</p>
+        <p><strong>Quando pode ocorrer:</strong></p>
+        <ul>
+          <li>Servidor entrega <strong>atestado</strong>, tira <strong>férias</strong> ou <strong>licença prêmio</strong>;</li>
+          <li>Após o lançamento, é feito o <strong>cálculo do usuário</strong> para apurar aquele lançamento;</li>
+          <li>Se o servidor já estava com o <strong>ponto calculado ou com manutenção</strong>, o saldo aparece antecipado.</li>
+        </ul>
+        <div class="highlight success">✅ <span><strong>Não se preocupe:</strong> a apuração <strong>final e válida</strong> é somente quando houver o <strong>fechamento efetivo da frequência</strong>.</span></div>
+      </div>
+      <div class="step-media">
+        <img src="imagens/10-reflexo-banco-horas.png" alt="Reflexo no banco de horas: movimentações de 03/09, 25/09 e 29/09" onclick="openModal(this.src)">
+        <div class="zoom-hint">🔍 Efeito no banco: último movimento anterior em 03/09, depois os dois dias com manutenção</div>
+      </div>
+    </article>
+
+    <!-- PASSO 6 -->
+    <article class="step">
+      <div class="step-content">
+        <div class="step-number"><div class="num">6</div><span class="step-label">Para pagamento — o mais importante</span></div>
+        <h3>Para pagar hora extra, olhe sempre o Total Banco de Horas</h3>
+        <ul>
+          <li><strong>Coluna Hora Extra ❌ não reflete a realidade do banco.</strong> Ela só mostra quantas extras foram feitas <em>naquela frequência</em>. Não abate faltas.</li>
+          <li><strong>Coluna Hora Falta ❌ também não.</strong> Ela só mostra quantas faltas houve <em>naquela frequência</em>.</li>
+          <li><strong>✅ Sempre observe o saldo Total Banco de Horas</strong>, e sempre <strong>quando fechar a frequência</strong>.</li>
+        </ul>
+        <div class="highlight danger">💰 <span><strong>Regra de ouro para zerar o banco:</strong> lance <strong>1 minuto a menos</strong> do que consta. Espelho e banco podem ter diferença de segundos, e essa diferença derruba 1 minuto. Ex.: consta 10:09 → lance <strong>10:08</strong>.</span></div>
+      </div>
+      <div class="step-media">
+        <img src="imagens/05-recorte-total-banco.png" alt="Recorte Total Banco de Horas 10:09" onclick="openModal(this.src)">
+        <div class="zoom-hint">🔍 Para pagamento: use este campo, nunca só a coluna Hora Extra</div>
+      </div>
+    </article>
+
+  </section>
+
+  <!-- RESUMO -->
+  <section class="resumo">
+    <div class="resumo-head">
+      <span style="font-size:28px">📌</span>
+      <div>
+        <h3>Resumo rápido para a chefia</h3>
+        <p>Guarde esta tabela: em 5 segundos você sabe onde olhar.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Campo</th><th>O que significa</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>Total Banco de Horas Mensal (último da direita)</strong></td><td>Positivas − negativas <em>só da frequência</em>. Ex.: 01:36 − 07:20 = −05:44. Só vale após fechamento + folha.</td><td><span class="tag tag-red">−05:44 mensal</span></td></tr>
+          <tr><td><strong>Total Banco de Horas (2º da direita p/ esquerda)</strong></td><td>Saldo acumulado do servidor. É este que vale para pagamento.</td><td><span class="tag tag-blue">10:09 acumulado</span></td></tr>
+          <tr><td><strong>Hora Extra / Hora Falta</strong></td><td>Mostram só o movimento da frequência. Não fazem abatimento entre si.</td><td><span class="tag tag-gray">01:36 / 07:20 apoio</span></td></tr>
+          <tr><td><strong>Dia congelado ❄️</strong></td><td>Manutenção com justificativa. Se a folha for calculada, apura antes do fechamento.</td><td><span class="tag tag-orange">❄ Exceção</span></td></tr>
+          <tr><td><strong>Pagamento / zerar banco</strong></td><td>Usar o Total Banco após fechar. Lançar 1 min a menos (segundos derrubam 1 min).</td><td><span class="tag tag-green">✓ 10:09 → 10:08</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <h2>Dúvidas frequentes das chefias</h2>
+    <p class="faq-sub">As perguntas que mais aparecem no fechamento — em linguagem simples.</p>
+    <div class="accordion" id="accordion">
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">Meu espelho está zerado. Está errado? <span>⌄</span></button>
+        <div class="acc-panel"><div class="acc-panel-inner">Provavelmente não. Se a <strong>frequência ainda está aberta e a folha não foi calculada</strong>, os totais ficam zerados mesmo. A apuração real só aparece <strong>após o cálculo do espelho + cálculo da folha no fechamento</strong>.</div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">Apareceu saldo antes do fechamento. Preciso corrigir? <span>⌄</span></button>
+        <div class="acc-panel"><div class="acc-panel-inner">Não. Isso acontece quando houve <strong>manutenção com justificativa (dia congelado)</strong> e o servidor foi <strong>calculado na folha</strong> (ex.: atestado, férias, licença prêmio). <strong>Não se preocupe:</strong> a apuração final é só no fechamento efetivo.</div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">Posso pagar usando só a coluna Hora Extra? <span>⌄</span></button>
+        <div class="acc-panel"><div class="acc-panel-inner"><strong>Não.</strong> A coluna Hora Extra mostra apenas o que foi feito a mais na frequência, <strong>sem abater faltas</strong>. O mesmo vale para Hora Falta. Para pagamento, use sempre o <strong>Total Banco de Horas após o fechamento</strong>.</div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">Vou zerar o banco. Lanço o valor exato? <span>⌄</span></button>
+        <div class="acc-panel"><div class="acc-panel-inner">Lance <strong>1 minuto a menos</strong>. Por diferença de segundos entre espelho e banco, o valor pode cair 1 minuto. Ex.: se consta <strong>10:09</strong>, lance <strong>10:08</strong>.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-final">
+    <h3>Fechou a frequência? Confira os dois últimos campos.</h3>
+    <p>Mensal = resultado do mês. Total Banco = saldo para pagamento. Compartilhe este guia com outras chefias.</p>
+    <button class="btn-white" onclick="shareGuide()">🔗 Copiar link do guia</button>
+    <p style="margin-top:12px;font-size:12px;opacity:.9" id="shareFeedback"></p>
+  </section>
+
+</main>
+
+<div class="modal" id="modal" onclick="closeModal(event)">
+  <button class="modal-close" onclick="closeModal(event)" aria-label="Fechar">×</button>
+  <img id="modalImg" src="" alt="Imagem ampliada">
+</div>
+
+<footer class="footer">
+  Guia visual • <strong>Para chefes — leitura do espelho de ponto</strong> • Apuração mensal e variáveis no fechamento<br>
+  Última atualização: Outubro de 2026 • Feito para ser simples e direto
+</footer>
+
+<script>
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement;
+    const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    document.getElementById('progress').style.width = scrolled + '%';
+  });
+  function toggleAcc(btn){
+    const item = btn.parentElement;
+    const panel = item.querySelector('.acc-panel');
+    const isActive = item.classList.contains('active');
+    document.querySelectorAll('.acc-item').forEach(i => {
+      i.classList.remove('active');
+      i.querySelector('.acc-panel').style.maxHeight = null;
+    });
+    if(!isActive){
+      item.classList.add('active');
+      panel.style.maxHeight = panel.scrollHeight + 'px';
+    }
+  }
+  function openModal(src){
+    document.getElementById('modalImg').src = src;
+    document.getElementById('modal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(e){
+    if(e.target.id === 'modal' || e.target.classList.contains('modal-close')){
+      document.getElementById('modal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  }
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape'){
+      document.getElementById('modal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  });
+  function shareGuide(){
+    const url = window.location.href;
+    const fb = document.getElementById('shareFeedback');
+    if(navigator.clipboard){
+      navigator.clipboard.writeText(url).then(()=>{
+        fb.textContent = '✅ Link copiado! Agora é só colar e enviar para quem precisa.';
+        setTimeout(()=> fb.textContent='', 4000);
+      });
+    } else { fb.textContent = 'Link: ' + url; }
+  }
+</script>
+</body>
+</html>
