@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Passo a Passo para Chefes - Ver Faltas Abonadas no Ano</title>
+<style>
+  *{box-sizing:border-box}
+  body{font-family:Arial,Helvetica,sans-serif;background:#f2f4f4;margin:0;color:#222}
+  .container{max-width:900px;margin:20px auto;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+  header{background:#0a7a78;color:#fff;padding:20px 25px}
+  header h1{margin:0;font-size:22px}
+  header p{margin:5px 0 0;font-size:14px;opacity:.95}
+  .content{padding:20px 25px 30px}
+  .step{border:1px solid #ddd;border-left:6px solid #0a7a78;border-radius:8px;padding:15px;margin:18px 0;background:#fafafa}
+  .step h2{margin:0 0 8px;font-size:18px;color:#0a7a78}
+  .step p{margin:6px 0;font-size:15px;line-height:1.5}
+  .step img{display:block;max-width:100%;border:1px solid #bbb;border-radius:6px;margin:10px 0;background:#fff;padding:4px}
+  .destaque{background:#fff3e0;border:1px dashed #ff9800;border-radius:6px;padding:10px;font-size:14px;margin-top:10px}
+  .laranja{display:inline-block;background:#ff8c1a;color:#fff;font-weight:bold;padding:2px 10px;border-radius:12px}
+  code{background:#eee;padding:2px 6px;border-radius:4px;font-weight:bold}
+  .btn-filtrar{display:inline-block;background:#0096a7;color:#fff;font-weight:bold;padding:6px 14px;border-radius:5px}
+  footer{background:#eee;padding:15px 25px;font-size:13px;color:#555}
+  @media print{.container{box-shadow:none;margin:0} body{background:#fff}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <h1>PASSO A PASSO PARA CHEFES — Como ver quantas FALTAS ABONADAS o servidor tirou no ano</h1>
+  <p>Sistema: Meu Cartão de Ponto &gt; Lançamento de Faltas</p>
+</header>
+<div class="content">
+
+  <div class="step">
+    <h2>PASSO 1 — Abrir a tela certa</h2>
+    <p>Acesse o menu superior: <code>Meu Cartão de Ponto</code> &gt; <code>Manutenção</code> &gt; <code>Lançamento de Faltas</code></p>
+    <img src="imagens/01-menu-lancamento-faltas.png" alt="Menu Meu Cartão de Ponto - Lançamento de Faltas">
+    <div class="destaque">Você vai cair na tela verde <b>“Lançamento de Faltas”</b> com os botões Incluir / Alterar / Excluir.</div>
+  </div>
+
+  <div class="step">
+    <h2>PASSO 2 — Preencher a DATA (primeiro e último dia do ano)</h2>
+    <p>No campo <b>Data</b> deixe <code>Intervalo</code> e digite:</p>
+    <p>De: <code>01/01/2026</code> &nbsp; até: <code>31/12/2026</code></p>
+    <img src="imagens/02-data-intervalo-ano.png" alt="Campo Data - Intervalo 01/01/2026 até 31/12/2026">
+    <div class="destaque">Sempre use o <b>primeiro dia 01/01</b> e o <b>último dia 31/12 do ano</b> que você quer consultar. Assim o sistema traz o ano inteiro.</div>
+  </div>
+
+  <div class="step">
+    <h2>PASSO 3 — Preencher EVENTO e TRABALHADOR (tem que ficar LARANJA)</h2>
+    <p><b>Evento:</b> deixe <code>Igual</code>, digite <code>FALTAS ABONADAS</code> e <b>clique na opção</b> até ficar <span class="laranja">FALTAS ABONADAS X</span></p>
+    <p><b>Trabalhador:</b> deixe <code>Igual</code>, digite o <b>nome do servidor</b> e <b>clique no nome</b> até ficar <span class="laranja">NOME DO TRABALHADOR X</span></p>
+    <img src="imagens/03-evento-trabalhador-laranja.png" alt="Campos Evento e Trabalhador clicados em laranja">
+    <div class="destaque">
+      <b>Para ser mais específico, você pode trocar o Evento por:</b><br>
+      • <code>FOLGA ELEIÇÃO / TRE</code> — para ver só folgas da Eleição<br>
+      • <code>FALTAS ABONADAS</code> — para ver todas as abonadas do ano<br>
+      O segredo: <b>tem que clicar e ficar LARANJA com X</b>. Se ficar branco, o filtro não funciona. Campo <b>Cargo</b> deixe em branco.
+    </div>
+  </div>
+
+  <div class="step">
+    <h2>PASSO 4 — Clicar em FILTRAR</h2>
+    <p>Clique no botão <span class="btn-filtrar">🔍 Filtrar</span></p>
+    <img src="imagens/04-botao-filtrar.png" alt="Botão Filtrar">
+  </div>
+
+  <div class="step">
+    <h2>PASSO 5 — Ver o RESULTADO e contar a quantidade</h2>
+    <p>A tabela abaixo mostra <b>Código / Data / Trabalhador / Evento</b>. Cada linha = 1 dia usado.</p>
+    <img src="imagens/05-tabela-resultado.png" alt="Tabela resultado com Código Data Trabalhador Evento">
+    <div class="destaque">
+      <b>Como contar:</b> conte quantas linhas apareceram. No exemplo: <b>6 linhas = 6 FALTAS ABONADAS em 2026</b> (02/10, 13/07, 09/06, 08/05, 30/04, 03/03).<br>
+      Se filtrar por <code>FOLGA ELEIÇÃO</code>, cada linha = 1 folga TRE usada.
+    </div>
+  </div>
+
+  <div class="step" style="border-left-color:#ff8c1a">
+    <h2 style="color:#e46d00">RESUMO RÁPIDO PARA CHEFES</h2>
+    <p>1. Lançamento de Faltas &gt; 2. Data <code>01/01/2026 até 31/12/2026</code> &gt; 3. Evento <span class="laranja">FALTAS ABONADAS X</span> + Trabalhador <span class="laranja">NOME X</span> &gt; 4. Filtrar &gt; 5. Contar linhas.</p>
+  </div>
+
+</div>
+<footer>
+  Material de apoio para chefes — Se o Evento ou o Nome não ficar laranja, clique novamente até travar. Dúvidas, falar com RH / Ponto.
+</footer>
+</div>
+</body>
+</html>
