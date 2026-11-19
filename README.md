@@ -4,6 +4,7 @@
 
 > **📘 Outros guias do repositório**
 > * [Acessar o holerite — passo a passo completo](acessar-holerite.html) (primeiro acesso com CPF, holerite, faltas abonadas, atestados, espelho/batidas de ponto e banco de horas)
+> * [Requerimento de alteração de período de férias](requerimento-alteracao-ferias/index.html) (formulário A4 para solicitar a mudança do início do gozo já publicado em portaria)
 
 
 Você não precisa abrir chamado para isso. Em menos de 1 minuto você consegue ver:
