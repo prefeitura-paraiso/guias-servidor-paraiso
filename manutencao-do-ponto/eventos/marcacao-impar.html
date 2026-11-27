@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marcação ímpar ou duplicidade - Guia por evento</title>
+<meta name="description" content="Como corrigir uma batida faltante ou uma marcação a mais no espelho de ponto.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="progress-wrap"><div class="progress-bar" id="progress"></div></div>
+
+<header class="header">
+  <div class="badge">📌 Evento • Correção de batida</div>
+  <h1>Marcação ímpar ou duplicidade</h1>
+  <p>Como corrigir uma batida faltante ou uma marcação a mais no espelho de ponto.</p>
+  <div class="header-stats"><div class="stat"><span>⏱️</span> 2 min</div><div class="stat"><span>⌨️</span> TAB</div><div class="stat"><span>💾</span> Salvar espelho</div></div>
+</header>
+
+<nav class="breadcrumb"><a href="../index.html">← Manutenção do Ponto</a> <span>/ <a href="index.html">Eventos</a> / Marcação ímpar ou duplicidade</span></nav>
+
+<main class="container">
+  <section class="intro">
+    <div>
+      <h2>Quando usar</h2>
+      <p>Use quando houver marcação ímpar no espelho, por esquecimento, impossibilidade de registrar ou marcação a mais.</p>
+      <div class="intro-list"><div class="chip">Marcação ímpar</div><div class="chip">Duplicidade</div><div class="chip">Justificativa</div></div>
+    </div>
+    <a class="cta-mini" href="#passos">Ver passo a passo ↓</a>
+  </section>
+
+  <section class="steps" id="passos">
+    <article class="step">
+      <div class="step-content">
+        <div class="step-number"><div class="num">1</div><span class="step-label">Passo 1 • Horário</span></div>
+        <h3>Insira o horário que faltou</h3>
+        <p>Vá no dia que precisa de inclusão e digite o horário da marcação faltante.</p>
+      </div>
+      <div class="step-media"><figure class="shot"><img src="../assets/img/marcacao-impar/01-horario-faltante.png" alt="Campo com o horário inserido" loading="lazy" onclick="openModal(this.src)"><figcaption>Campo com o horário inserido</figcaption></figure><div class="zoom-hint">🔍 Clique na imagem para ampliar</div></div>
+    </article>
+    <article class="step">
+      <div class="step-content">
+        <div class="step-number"><div class="num">2</div><span class="step-label">Passo 2 • TAB</span></div>
+        <h3>Confirme com TAB</h3>
+        <p>Pressione <strong>TAB</strong> ou clique fora do campo para confirmar o preenchimento.</p>
+      </div>
+      <div class="step-media"><figure class="shot"><img src="../assets/img/marcacao-impar/02-tecla-tab.png" alt="Confirmação do campo com TAB" loading="lazy" onclick="openModal(this.src)"><figcaption>Confirmação do campo com TAB</figcaption></figure><div class="zoom-hint">🔍 Clique na imagem para ampliar</div></div>
+    </article>
+    <article class="step">
+      <div class="step-content">
+        <div class="step-number"><div class="num">3</div><span class="step-label">Passo 3 • Motivo</span></div>
+        <h3>Justifique o motivo</h3>
+        <p>Escreva a justificativa da inclusão da marcação. Deixe a ordenação como <strong>Sim</strong> (já vem por padrão).</p>
+      </div>
+      <div class="step-media"><figure class="shot"><img src="../assets/img/marcacao-impar/03-motivo-salvar.png" alt="Campo de justificativa preenchido" loading="lazy" onclick="openModal(this.src)"><figcaption>Campo de justificativa preenchido</figcaption></figure><div class="zoom-hint">🔍 Clique na imagem para ampliar</div></div>
+    </article>
+    <article class="step full">
+      <div class="step-content">
+        <div class="step-number"><div class="num">4</div><span class="step-label">Passo 4 • Salvar</span></div>
+        <h3>Salve a manutenção e o espelho</h3>
+        <p>Clique para salvar a manutenção e, depois de todas as alterações, <strong>salve o espelho</strong> para efetivar.</p><div class="highlight success">✅ <span>Sem salvar o espelho, a correção não é efetivada.</span></div>
+      </div>
+
+    </article>
+  </section>
+
+  <section class="resumo">
+    <div class="resumo-head">
+      <span style="font-size:28px">📌</span>
+      <div><h3>Resumo do fluxo</h3><p>Inserir horário → TAB → justificar → manter ordenação Sim → salvar manutenção → salvar espelho.</p></div>
+    </div>
+    <div class="flow"><span class="flow-step">Horário</span><span class="flow-arrow">→</span><span class="flow-step">TAB</span><span class="flow-arrow">→</span><span class="flow-step">Justificativa</span><span class="flow-arrow">→</span><span class="flow-step">Ordenação Sim</span><span class="flow-arrow">→</span><span class="flow-step">Salvar manutenção</span><span class="flow-arrow">→</span><span class="flow-step">Salvar espelho</span></div>
+    <div class="highlight warn">⚠️ <span>A justificativa deve corresponder ao que realmente aconteceu. Registros inverídicos são vedados pelo art. 21 do Decreto 046/23.</span></div>
+  </section>
+
+  <section class="faq">
+    <h2>Dúvidas frequentes</h2>
+    <p class="faq-sub">Perguntas sobre este evento específico.</p>
+    <div class="accordion">      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">Por que apertar TAB? <span>⌄</span></button>
+        <div class="acc-panel"><div class="acc-panel-inner">Para confirmar o valor digitado no campo antes de continuar.</div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">Preciso mudar a ordenação? <span>⌄</span></button>
+        <div class="acc-panel"><div class="acc-panel-inner">Não. Ela já fica habilitada como Sim por padrão.</div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">A correção já vale ao salvar a manutenção? <span>⌄</span></button>
+        <div class="acc-panel"><div class="acc-panel-inner">Não. É preciso salvar também o espelho ao final.</div></div>
+      </div></div>
+  </section>
+  <section class="cta-final">
+    <h3>Marcação corrigida?</h3>
+    <p>Confira o dia no espelho e salve para efetivar a manutenção.</p>
+    <div class="cta-actions">
+      <button class="btn-white" onclick="shareGuide()">🔗 Copiar link do guia</button>
+      <a class="btn-ghost" href="index.html">← Todos os eventos</a>
+    </div>
+    <p style="margin-top:12px; font-size:12px; opacity:.9" id="shareFeedback"></p>
+  </section>
+
+</main>
+
+<div class="modal" id="modal">
+  <button class="modal-close" onclick="closeModal()" aria-label="Fechar">×</button>
+  <img id="modalImg" src="" alt="Imagem ampliada">
+</div>
+
+<footer class="footer">
+  Guia por evento • <strong>RH Digital</strong> • Prefeitura de Paraíso<br>
+  Material original: MARCAÇÃO ÍMPAR NO ESPELHO OU DUPLICIDADE (MARCAÇÃO A MAIS).pdf<br>
+  Última atualização: Novembro de 2026 • Imagens extraídas do material original
+</footer>
+
+<script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inclusão de Horas Trabalhadas em Férias ou Licença Prêmio - Banco de Horas</title>
+<meta name="description" content="Como incluir manualmente no banco de horas as horas trabalhadas durante férias ou licença prêmio.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="progress-wrap"><div class="progress-bar" id="progress"></div></div>
+
+<header class="header">
+  <div class="badge">🕐 PDF • Banco de horas</div>
+  <h1>Horas trabalhadas em férias ou licença prêmio</h1>
+  <p>Como incluir manualmente no banco de horas as horas trabalhadas durante férias ou licença-prêmio.</p>
+  <div class="header-stats"><div class="stat"><span>⏱️</span> 5 minutos</div><div class="stat"><span>🧾</span> Evento 850</div><div class="stat"><span>💾</span> Salvar 2x</div></div>
+</header>
+
+<nav class="breadcrumb"><a href="index.html">← Manutenção do Ponto</a> <span>/ Horas trabalhadas em férias ou licença prêmio</span></nav>
+
+<main class="container">
+  <section class="intro">
+    <div>
+      <h2>O que este guia resolve</h2>
+      <p>Horas trabalhadas em férias ou licença-prêmio <strong>não são lançadas automaticamente</strong> no banco de horas. É necessário calcular, lançar o evento 850 e salvar o espelho.</p>
+      <div class="intro-list"><div class="chip">Cálculo do ponto</div><div class="chip">Evento 850</div><div class="chip">Banco de horas</div></div>
+    </div>
+    <a class="cta-mini" href="#passos">Ver passo a passo ↓</a>
+  </section>
+
+  <section class="steps" id="passos">
+    <article class="step">
+      <div class="step-content">
+        <div class="step-number"><div class="num">1</div><span class="step-label">Passo 1 • Calcular</span></div>
+        <h3>Calcule e anote as horas trabalhadas</h3>
+        <p>No espelho do servidor, clique em <strong>Calcular</strong> para processar o ponto.</p><ul><li>Observe a coluna <strong>Horas Trabalhadas</strong> (linha laranja).</li><li>Anote o valor apurado — ele será o total a incluir no banco de horas.</li></ul><div class="highlight">💡 <span><strong>Exemplo do material:</strong> 03:05 de horas trabalhadas no dia 17/12/2025.</span></div>
+      </div>
+      <div class="step-media"><figure class="shot"><img src="assets/img/inclusao-horas/01-calcular-horas-trabalhadas.png" alt="Tela do espelho com a coluna Horas Trabalhadas destacada" loading="lazy" onclick="openModal(this.src)"><figcaption>Clique em Calcular e observe Horas Trabalhadas</figcaption></figure><div class="zoom-hint">🔍 Clique na imagem para ampliar</div></div>
+    </article>
+    <article class="step">
+      <div class="step-content">
+        <div class="step-number"><div class="num">2</div><span class="step-label">Passo 2 • Selecionar</span></div>
+        <h3>Selecione o dia e abra as opções</h3>
+        <p>Marque o <strong>checkbox</strong> do dia desejado e clique na <strong>seta de opções</strong> da linha.</p><ul><li>Depois clique em <strong>Adicionar (+)</strong>.</li><li>O sistema abrirá a tela de <strong>Ponto Evento</strong>.</li></ul>
+      </div>
+      <div class="step-media"><figure class="shot"><img src="assets/img/inclusao-horas/02-adicionar-evento.png" alt="Checkbox do dia e botão Adicionar" loading="lazy" onclick="openModal(this.src)"><figcaption>Marque o dia, abra as opções e clique em Adicionar</figcaption></figure><div class="zoom-hint">🔍 Clique na imagem para ampliar</div></div>
+    </article>
+    <article class="step">
+      <div class="step-content">
+        <div class="step-number"><div class="num">3</div><span class="step-label">Passo 3 • Evento</span></div>
+        <h3>Informe o código 850 e a quantidade</h3>
+        <p>Na tela de evento, digite o código <strong>850</strong> e pressione <kbd>Tab</kbd> ou <kbd>Enter</kbd>.</p><ul><li>O sistema preenche automaticamente <strong>Horas Extras - Banco de Horas</strong>.</li><li>No campo <strong>Quantidade</strong>, digite o total apurado no passo 1 (ex.: <strong>03:05</strong>).</li></ul>
+      </div>
+      <div class="step-media"><figure class="shot"><img src="assets/img/inclusao-horas/03-codigo-850-quantidade.png" alt="Tela Ponto Evento com código 850 e quantidade 03:05" loading="lazy" onclick="openModal(this.src)"><figcaption>Código 850 + quantidade apurada</figcaption></figure><div class="zoom-hint">🔍 Clique na imagem para ampliar</div></div>
+    </article>
+    <article class="step">
+      <div class="step-content">
+        <div class="step-number"><div class="num">4</div><span class="step-label">Passo 4 • Salvar</span></div>
+        <h3>Salve o evento e salve o espelho</h3>
+        <p>Clique em <strong>Salvar</strong> na tela de eventos e, depois, em <strong>Salvar</strong> no espelho do servidor.</p><div class="highlight danger">⚠️ <span><strong>Atenção:</strong> todas as manutenções só são efetivadas após salvar o espelho.</span></div><p>Se o espelho não for salvo, as horas não chegam ao banco de horas.</p>
+      </div>
+      <div class="step-media"><figure class="shot"><img src="assets/img/inclusao-horas/04-visao-geral.png" alt="Visão geral do lançamento de evento no espelho" loading="lazy" onclick="openModal(this.src)"><figcaption>Visão geral: evento, código e quantidade</figcaption></figure><div class="zoom-hint">🔍 Clique na imagem para ampliar</div></div>
+    </article>
+  </section>
+
+  <section class="resumo">
+    <div class="resumo-head">
+      <span style="font-size:28px">📌</span>
+      <div><h3>Resumo do fluxo</h3><p>Horas de férias ou licença prêmio não entram automaticamente. O caminho é este:</p></div>
+    </div>
+    <div class="flow"><span class="flow-step">Calcular</span><span class="flow-arrow">→</span><span class="flow-step">Selecionar dia</span><span class="flow-arrow">→</span><span class="flow-step">Adicionar</span><span class="flow-arrow">→</span><span class="flow-step">Evento 850</span><span class="flow-arrow">→</span><span class="flow-step">Informar horas</span><span class="flow-arrow">→</span><span class="flow-step">Salvar</span><span class="flow-arrow">→</span><span class="flow-step">Salvar espelho</span></div>
+  </section>
+
+  <section class="faq">
+    <h2>Dúvidas frequentes</h2>
+    <p class="faq-sub">As dúvidas que mais aparecem na manutenção do ponto.</p>
+    <div class="accordion"><div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">Essas horas entram sozinhas no banco? <span>⌄</span></button>
+        <div class="acc-panel"><div class="acc-panel-inner">Não. Horas trabalhadas em férias ou licença-prêmio precisam ser incluídas manualmente com o evento 850, conforme este passo a passo.</div></div>
+      </div><div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">Esqueci de salvar o espelho. O lançamento foi efetivado? <span>⌄</span></button>
+        <div class="acc-panel"><div class="acc-panel-inner">Não. O evento só é efetivado depois de salvar o espelho do servidor. Volte ao espelho, confira o lançamento e salve.</div></div>
+      </div><div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">Posso lançar mais de um dia? <span>⌄</span></button>
+        <div class="acc-panel"><div class="acc-panel-inner">O procedimento é feito dia a dia. Repita o ciclo para cada dia que tiver horas trabalhadas a incluir.</div></div>
+      </div></div>
+  </section>
+  <section class="cta-final">
+    <h3>Horas incluídas no banco?</h3>
+    <p>Confira sempre o Total Banco de Horas depois de salvar o espelho. Se o lançamento não aparecer, refaça o evento e salve novamente.</p>
+    <div class="cta-actions">
+      <button class="btn-white" onclick="shareGuide()">🔗 Copiar link do guia</button>
+      <a class="btn-ghost" href="index.html">← Todos os guias</a>
+    </div>
+    <p style="margin-top:12px; font-size:12px; opacity:.9" id="shareFeedback"></p>
+  </section>
+
+</main>
+
+<div class="modal" id="modal">
+  <button class="modal-close" onclick="closeModal()" aria-label="Fechar">×</button>
+  <img id="modalImg" src="" alt="Imagem ampliada">
+</div>
+
+<footer class="footer">
+  Manutenção do Ponto • <strong>RH Digital</strong> • Prefeitura de Paraíso<br>
+  Material original: Inclusão de Horas Trabalhadas em Férias ou Licença Prêmio no Banco de Horas.pdf<br>
+  Última atualização: Outubro de 2026 • Feito para ser simples e acessível
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jornada de Horas Não Autorizadas - Guia Operacional</title>
+<meta name="description" content="Como remover horas não autorizadas usando jornada eventual e congelar os dias autorizados no espelho.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="progress-wrap"><div class="progress-bar" id="progress"></div></div>
+
+<header class="header">
+  <div class="badge">🛠️ Guia operacional • Jornadas eventuais</div>
+  <h1>Jornada de horas não autorizadas</h1>
+  <p>Como remover horas não autorizadas usando uma jornada eventual e congelar os dias que devem ser mantidos.</p>
+  <div class="header-stats"><div class="stat"><span>🗺️</span> 7 passos</div><div class="stat"><span>⚙️</span> Código 1900</div><div class="stat"><span>❄️</span> Congelar dias</div></div>
+</header>
+
+<nav class="breadcrumb"><a href="index.html">← Manutenção do Ponto</a> <span>/ Jornada de horas não autorizadas</span></nav>
+
+<main class="container">
+  <section class="intro">
+    <div>
+      <h2>Quando usar</h2>
+      <p>Use quando o servidor tem horas não autorizadas em um ou vários dias. Se no mesmo período houver dias autorizados, eles precisam ser congelados antes do lançamento.</p>
+      <div class="intro-list"><div class="chip">Jornada eventual</div><div class="chip">Horas não autorizadas</div><div class="chip">Congelamento</div></div>
+    </div>
+    <a class="cta-mini" href="#passos">Ver passo a passo ↓</a>
+  </section>
+
+  <section class="steps" id="passos">
+    <article class="step">
+      <div class="step-content">
+        <div class="step-number"><div class="num">1</div><span class="step-label">Passo 1 • Menu</span></div>
+        <h3>Acesse Jornadas Eventuais</h3>
+        <p>No menu principal do sistema, navegue até:</p><div class="highlight">🗺️ <span><strong>Parâmetros → Jornadas → Eventuais</strong></span></div><p>Confirme que você está no módulo correto antes de prosseguir.</p>
+      </div>
+      <div class="step-media"><figure class="shot"><img src="assets/img/jornada-nao-autorizada/01-menu-jornadas-eventuais.png" alt="Menu do SIP com Parâmetros, Jornadas e Eventuais" loading="lazy" onclick="openModal(this.src)"><figcaption>Parâmetros → Jornadas → Eventuais</figcaption></figure><div class="zoom-hint">🔍 Clique na imagem para ampliar</div></div>
+    </article>
+    <article class="step">
+      <div class="step-content">
+        <div class="step-number"><div class="num">2</div><span class="step-label">Passo 2 • Incluir</span></div>
+        <h3>Inclua uma nova jornada eventual</h3>
+        <p>Na tela de listagem de jornadas eventuais, clique no botão verde <strong>+ Incluir</strong>.</p><p>Aguarde a abertura da tela de cadastro.</p>
+      </div>
+      <div class="step-media"><figure class="shot"><img src="assets/img/jornada-nao-autorizada/02-lista-incluir.png" alt="Tela de Jornadas Eventuais com o botão Incluir" loading="lazy" onclick="openModal(this.src)"><figcaption>Botão + Incluir (verde)</figcaption></figure><div class="zoom-hint">🔍 Clique na imagem para ampliar</div></div>
+    </article>
+    <article class="step">
+      <div class="step-content">
+        <div class="step-number"><div class="num">3</div><span class="step-label">Passo 3 • Servidor</span></div>
+        <h3>Pesquise o servidor</h3>
+        <p>No campo <strong>Matrícula</strong>, clique na <strong>lupa</strong> e pesquise pelo nome ou matrícula.</p><ul><li>Selecione o servidor correto.</li><li>Confira se o nome aparece no campo <strong>Nome</strong>.</li></ul>
+      </div>
+      <div class="step-media"><figure class="shot"><img src="assets/img/jornada-nao-autorizada/03-formulario-vazio.png" alt="Formulário de jornada eventual com campos Matrícula, Jornada e Período" loading="lazy" onclick="openModal(this.src)"><figcaption>Campos do cadastro da jornada eventual</figcaption></figure><div class="zoom-hint">🔍 Clique na imagem para ampliar</div></div>
+    </article>
+    <article class="step">
+      <div class="step-content">
+        <div class="step-number"><div class="num">4</div><span class="step-label">Passo 4 • Jornada</span></div>
+        <h3>Selecione a jornada não autorizada</h3>
+        <p>No campo <strong>Código</strong>, clique na lupa e pesquise <strong>“não autorizada”</strong>.</p><ul><li>Selecione a jornada congruente.</li><li>Exemplo do material: <strong>“Jornada 8 horas (horas não autorizadas)” — Código 1900</strong>.</li><li>Confirme a descrição no campo <strong>Nome</strong>.</li></ul>
+      </div>
+      <div class="step-media"><figure class="shot"><img src="assets/img/jornada-nao-autorizada/04-formulario-preenchido.png" alt="Formulário com jornada código 1900 e período preenchidos" loading="lazy" onclick="openModal(this.src)"><figcaption>Jornada 1900 e período preenchidos</figcaption></figure><div class="zoom-hint">🔍 Clique na imagem para ampliar</div></div>
+    </article>
+    <article class="step full">
+      <div class="step-content">
+        <div class="step-number"><div class="num">5</div><span class="step-label">Passo 5 • Período</span></div>
+        <h3>Defina o período</h3>
+        <p>No campo <strong>Início</strong>, informe a data inicial. Informe também a data final, se houver.</p><p>O período deve abranger todos os dias com horas não autorizadas.</p><div class="highlight success">✅ <span><strong>Dica:</strong> este recurso é mais conveniente quando há vários dias para ajustar de uma vez.</span></div>
+      </div>
+      
+    </article>
+    <article class="step">
+      <div class="step-content">
+        <div class="step-number"><div class="num">6</div><span class="step-label">Passo 6 • Congelar</span></div>
+        <h3>Congele os dias autorizados</h3>
+        <p>Se no mesmo período houver dias <strong>autorizados</strong> e <strong>não autorizados</strong>, congele os dias autorizados <strong>antes</strong> de lançar a jornada eventual.</p><ul><li>Acesse o espelho do servidor.</li><li>Localize os dias que devem ser mantidos.</li><li>Marque as <strong>duas colunas de checkbox</strong> à esquerda desses dias.</li></ul><div class="highlight danger">⚠️ <span><strong>ATENÇÃO:</strong> o congelamento impede que um novo cálculo sobrescreva as horas apuradas desses dias.</span></div>
+      </div>
+      <div class="step-media"><figure class="shot"><img src="assets/img/jornada-nao-autorizada/05-congelar-batidas.png" alt="Espelho de ponto com as duas colunas de checkbox marcadas em dias autorizados" loading="lazy" onclick="openModal(this.src)"><figcaption>Marque as duas colunas de checkbox dos dias autorizados</figcaption></figure><div class="zoom-hint">🔍 Clique na imagem para ampliar</div></div>
+    </article>
+    <article class="step full">
+      <div class="step-content">
+        <div class="step-number"><div class="num">7</div><span class="step-label">Passo 7 • Salvar</span></div>
+        <h3>Confira e salve o lançamento</h3>
+        <p>Revise os dados, confirme o congelamento (se aplicável) e clique em <strong>Salvar</strong>.</p><p>Aguarde a confirmação do sistema. Se precisar desistir, use <strong>Cancelar</strong>.</p>
+      </div>
+      
+    </article>
+  </section>
+
+  <section class="resumo">
+    <div class="resumo-head">
+      <span style="font-size:28px">📌</span>
+      <div><h3>Resumo do fluxo</h3><p>O ponto crítico é congelar os dias autorizados antes de lançar a jornada eventual.</p></div>
+    </div>
+    <div class="flow"><span class="flow-step">Parâmetros</span><span class="flow-arrow">→</span><span class="flow-step">Jornadas</span><span class="flow-arrow">→</span><span class="flow-step">Eventuais</span><span class="flow-arrow">→</span><span class="flow-step">Incluir</span><span class="flow-arrow">→</span><span class="flow-step">Servidor</span><span class="flow-arrow">→</span><span class="flow-step">Jornada 1900</span><span class="flow-arrow">→</span><span class="flow-step">Período</span><span class="flow-arrow">→</span><span class="flow-step">Congelar dias</span><span class="flow-arrow">→</span><span class="flow-step">Salvar</span></div>
+  </section>
+
+  <section class="faq">
+    <h2>Dúvidas frequentes</h2>
+    <p class="faq-sub">As dúvidas que mais aparecem na manutenção do ponto.</p>
+    <div class="accordion"><div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">Preciso congelar sempre? <span>⌄</span></button>
+        <div class="acc-panel"><div class="acc-panel-inner">Só quando houver dias autorizados e não autorizados no mesmo período. Se todos os dias forem não autorizados, o congelamento não é necessário.</div></div>
+      </div><div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">O que significa congelar as batidas? <span>⌄</span></button>
+        <div class="acc-panel"><div class="acc-panel-inner">Significa que, caso seja executado um novo cálculo, as horas apuradas daqueles dias não serão sobrescritas.</div></div>
+      </div><div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">Posso usar para vários dias? <span>⌄</span></button>
+        <div class="acc-panel"><div class="acc-panel-inner">Sim. A jornada eventual permite informar um período e ajustar vários dias de uma vez.</div></div>
+      </div></div>
+  </section>
+  <section class="cta-final">
+    <h3>Jornada lançada?</h3>
+    <p>Confira o espelho do servidor e o período lançado. Se houver dias autorizados, confirme se eles ficaram congelados.</p>
+    <div class="cta-actions">
+      <button class="btn-white" onclick="shareGuide()">🔗 Copiar link do guia</button>
+      <a class="btn-ghost" href="index.html">← Todos os guias</a>
+    </div>
+    <p style="margin-top:12px; font-size:12px; opacity:.9" id="shareFeedback"></p>
+  </section>
+
+</main>
+
+<div class="modal" id="modal">
+  <button class="modal-close" onclick="closeModal()" aria-label="Fechar">×</button>
+  <img id="modalImg" src="" alt="Imagem ampliada">
+</div>
+
+<footer class="footer">
+  Manutenção do Ponto • <strong>RH Digital</strong> • Prefeitura de Paraíso<br>
+  Material original: Guia_ Remoção de Horas de Jornada Não Autorizada - SIP.pdf e JORNADA DE HORAS NÃO AUTORIZADAS [HTML].html<br>
+  Última atualização: Outubro de 2026 • Feito para ser simples e acessível
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

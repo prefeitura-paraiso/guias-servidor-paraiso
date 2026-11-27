@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal da Chefia - Manutenção do Ponto</title>
+<meta name="description" content="Portal exclusivo da chefia para manutenção do ponto: guias por categoria, guias por evento e base legal.">
+<style>
+:root{--bg:#0f2b33;--bg2:#123c44;--ink:#102a30;--muted:#5a7378;--amber:#ffb300;--amber2:#ff8f00;--paper:#ffffff;--line:#d9e6e7}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#f2f7f7;color:var(--ink);line-height:1.6}
+a{color:inherit}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+.hero{background:linear-gradient(135deg,var(--bg),var(--bg2));color:#fff;padding:52px 0 60px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:rgba(255,179,0,.12)}
+.tag{display:inline-block;background:rgba(255,179,0,.16);border:1px solid rgba(255,179,0,.5);color:var(--amber);padding:6px 14px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+h1{font-size:clamp(28px,5vw,42px);margin:16px 0 10px;line-height:1.15}
+.hero p{max-width:720px;color:#c9dcdf;font-size:16px;margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.stat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:10px 16px;font-size:13px}
+.stat span{color:var(--amber);font-size:18px;margin-right:6px}
+main{padding:34px 0 60px}
+.notice{background:#fff8e1;border-left:4px solid var(--amber2);border-radius:10px;padding:14px 16px;color:#5d4300;font-size:14px;margin-bottom:26px}
+.notice a{color:#8a5a00;font-weight:700}
+h2{font-size:22px;margin:34px 0 6px;color:var(--bg)}
+.sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px;text-decoration:none;box-shadow:0 4px 16px rgba(15,43,51,.05);transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(15,43,51,.12);border-color:var(--amber)}
+.card .ico{font-size:26px}
+.card h3{font-size:17px;margin:10px 0 6px}
+.card p{font-size:13.5px;color:var(--muted);margin:0 0 14px}
+.card .meta{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;font-weight:700;color:var(--bg)}
+.pill{background:#fff3d6;color:#8a5a00;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.primary{background:linear-gradient(135deg,var(--amber),var(--amber2));border-color:transparent}
+.primary h3,.primary .meta{color:#3a2600}
+.primary .pill{background:rgba(255,255,255,.5);color:#3a2600}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.links a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;text-decoration:none;color:var(--bg);font-weight:600}
+.links a:hover{border-color:var(--amber2);background:#fffaf0}
+footer{text-align:center;padding:26px 20px 40px;color:var(--muted);font-size:12.5px}
+@media(max-width:600px){.hero{padding:38px 0 44px}.card{padding:17px}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="tag">👔 Área da chefia • Uso interno</div>
+    <h1>Portal da Chefia — Manutenção do Ponto</h1>
+    <p>Este espaço é diferente do guia dos servidores. Aqui você encontra os procedimentos que <strong>só a chefia executa</strong>: correções no espelho, lançamento de eventos, congelamento de batidas, base legal e gestão dos usuários do relógio.</p>
+    <div class="stats">
+      <div class="stat"><span>📚</span> 9 guias por categoria</div>
+      <div class="stat"><span>📇</span> 10 guias por evento</div>
+      <div class="stat"><span>⚖️</span> Base legal</div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="notice">
+    <strong>Você é servidor?</strong> Este portal não é para consulta de férias ou holerite. Acesse o <a href="../index.html">guia dos servidores</a>.
+  </div>
+
+  <h2>Comece por aqui</h2>
+  <p class="sub">Dois caminhos: pelo assunto (categoria) ou pelo evento que precisa ser lançado.</p>
+  <div class="grid">
+    <a class="card primary" href="../manutencao-do-ponto/index.html">
+      <div class="ico">🛠️</div>
+      <h3>Guias por categoria</h3>
+      <p>Manutenção do relógio, digital, jornadas, faltas, justificativas, semana de prova e base legal.</p>
+      <div class="meta"><span>Ver 9 categorias →</span><span class="pill">Por assunto</span></div>
+    </a>
+    <a class="card primary" href="../manutencao-do-ponto/eventos/index.html">
+      <div class="ico">📇</div>
+      <h3>Guias por evento</h3>
+      <p>Um passo a passo específico para cada evento: DH, plantão, TRE, folga, 850, 157, 1900 e outros.</p>
+      <div class="meta"><span>Ver 10 eventos →</span><span class="pill">Por evento</span></div>
+    </a>
+  </div>
+
+  <h2>Acessos rápidos da chefia</h2>
+  <p class="sub">Os procedimentos mais usados na manutenção diária.</p>
+  <div class="grid">
+    <a class="card" href="../manutencao-do-ponto/eventos/jornada-1900.html">
+      <div class="ico">❄️</div>
+      <h3>Remover horas não autorizadas</h3>
+      <p>Jornada eventual 1900 e congelamento dos dias autorizados no espelho.</p>
+      <div class="meta"><span>Abrir guia →</span><span class="pill">Código 1900</span></div>
+    </a>
+    <a class="card" href="../manutencao-do-ponto/eventos/desconto-de-horas.html">
+      <div class="ico">✏️</div>
+      <h3>Justificar desconto de horas</h3>
+      <p>Habilitar colunas, clicar no lápis do dia e lançar o evento de DH.</p>
+      <div class="meta"><span>Abrir guia →</span><span class="pill">Evento DH</span></div>
+    </a>
+    <a class="card" href="../manutencao-do-ponto/eventos/faltas-abonadas.html">
+      <div class="ico">📝</div>
+      <h3>Faltas abonadas, TRE e folgas</h3>
+      <p>Lançamento de faltas com evento, data e referência corretas.</p>
+      <div class="meta"><span>Abrir guia →</span><span class="pill">Lançamento</span></div>
+    </a>
+    <a class="card" href="../manutencao-do-ponto/eventos/evento-850.html">
+      <div class="ico">🕐</div>
+      <h3>Horas em férias ou licença-prêmio</h3>
+      <p>Cálculo manual e inclusão no banco de horas com o evento 850.</p>
+      <div class="meta"><span>Abrir guia →</span><span class="pill">Evento 850</span></div>
+    </a>
+    <a class="card" href="../manutencao-do-ponto/o-que-a-lei-diz.html">
+      <div class="ico">⚖️</div>
+      <h3>O que a lei diz</h3>
+      <p>Decreto 046/23: plantão, compensação, banco de horas e autorização prévia.</p>
+      <div class="meta"><span>Abrir guia →</span><span class="pill">Base legal</span></div>
+    </a>
+    <a class="card" href="../manutencao-do-ponto/remocao-usuarios-antigos.html">
+      <div class="ico">👥</div>
+      <h3>Remoção de usuários antigos</h3>
+      <p>Checklist de cadastro, chefias como ADM e nova digital no relógio.</p>
+      <div class="meta"><span>Abrir guia →</span><span class="pill">Uso interno</span></div>
+    </a>
+  </div>
+
+  <h2>Todos os eventos</h2>
+  <p class="sub">Atalhos diretos para cada evento do ponto.</p>
+  <div class="links">
+    <a href="../manutencao-do-ponto/eventos/horas-autorizadas.html">✅ Horas autorizadas</a>
+    <a href="../manutencao-do-ponto/eventos/plantao.html">🌙 Plantão</a>
+    <a href="../manutencao-do-ponto/eventos/tre.html">🗳️ TRE</a>
+    <a href="../manutencao-do-ponto/eventos/folgas.html">🏖️ Folgas</a>
+    <a href="../manutencao-do-ponto/eventos/evento-157.html">🎓 Evento 157</a>
+    <a href="../manutencao-do-ponto/eventos/marcacao-impar.html">📌 Marcação ímpar</a>
+  </div>
+</main>
+
+<footer>
+  Portal da Chefia • <strong>RH Digital</strong> • Prefeitura Municipal de Paraíso<br>
+  Uso interno — não divulgar o link dos guias de chefia a servidores
+</footer>
+
+</body>
+</html>

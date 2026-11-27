@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faltas Abonadas - Guia por evento</title>
+<meta name="description" content="Como lançar o evento de faltas abonadas no sistema de ponto, com os cuidados de referência e data.">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="progress-wrap"><div class="progress-bar" id="progress"></div></div>
+
+<header class="header">
+  <div class="badge">📝 Evento • Lançamento de faltas</div>
+  <h1>Faltas Abonadas</h1>
+  <p>Como lançar o evento de faltas abonadas no sistema de ponto, com os cuidados de referência e data.</p>
+  <div class="header-stats"><div class="stat"><span>⏱️</span> 2 min</div><div class="stat"><span>📅</span> Data e referência</div><div class="stat"><span>💾</span> Salvar</div></div>
+</header>
+
+<nav class="breadcrumb"><a href="../index.html">← Manutenção do Ponto</a> <span>/ <a href="index.html">Eventos</a> / Faltas Abonadas</span></nav>
+
+<main class="container">
+  <section class="intro">
+    <div>
+      <h2>Quando usar</h2>
+      <p>Use para incluir faltas abonadas na frequência do servidor pelo Lançamento de Faltas. Não confundir com justificativa no espelho: abonada é lançamento de falta.</p>
+      <div class="intro-list"><div class="chip">Faltas Abonadas</div><div class="chip">Lançamento de Faltas</div><div class="chip">Conferir referência</div></div>
+    </div>
+    <a class="cta-mini" href="#passos">Ver passo a passo ↓</a>
+  </section>
+
+  <section class="steps" id="passos">
+    <article class="step">
+      <div class="step-content">
+        <div class="step-number"><div class="num">1</div><span class="step-label">Passo 1 • Menu</span></div>
+        <h3>Acesse Lançamento de Faltas</h3>
+        <p>No menu, vá em <strong>Manutenção → Lançamentos de Faltas → Incluir</strong>.</p>
+      </div>
+      <div class="step-media"><figure class="shot"><img src="../assets/img/faltas-abonadas/01-menu.png" alt="Menu Manutenção com Lançamento de Faltas" loading="lazy" onclick="openModal(this.src)"><figcaption>Menu Manutenção com Lançamento de Faltas</figcaption></figure><div class="zoom-hint">🔍 Clique na imagem para ampliar</div></div>
+    </article>
+    <article class="step">
+      <div class="step-content">
+        <div class="step-number"><div class="num">2</div><span class="step-label">Passo 2 • Incluir</span></div>
+        <h3>Clique em Incluir</h3>
+        <p>Na tela de Lançamento de Faltas, clique no botão <strong>+ Incluir</strong>.</p>
+      </div>
+      <div class="step-media"><figure class="shot"><img src="../assets/img/faltas-abonadas/02-incluir.png" alt="Botão + Incluir" loading="lazy" onclick="openModal(this.src)"><figcaption>Botão + Incluir</figcaption></figure><div class="zoom-hint">🔍 Clique na imagem para ampliar</div></div>
+    </article>
+    <article class="step full">
+      <div class="step-content">
+        <div class="step-number"><div class="num">3</div><span class="step-label">Passo 3 • Servidor</span></div>
+        <h3>Selecione o servidor</h3>
+        <p>Clique na <strong>lupa</strong>, pesquise o nome do servidor e confirme os dados preenchidos.</p>
+      </div>
+
+    </article>
+    <article class="step">
+      <div class="step-content">
+        <div class="step-number"><div class="num">4</div><span class="step-label">Passo 4 • Evento e data</span></div>
+        <h3>Pesquise o evento faltas abonadas</h3>
+        <p>Pesquise o código do evento de <strong>faltas abonadas</strong> e preencha a data da falta.</p><p>Em alguns casos a frequência é preenchida automaticamente; em outros é necessário informar <strong>mês e ano de referência</strong>.</p>
+      </div>
+      <div class="step-media"><figure class="shot"><img src="../assets/img/faltas-abonadas/03-formulario.png" alt="Formulário de lançamento com evento e data" loading="lazy" onclick="openModal(this.src)"><figcaption>Formulário de lançamento com evento e data</figcaption></figure><div class="zoom-hint">🔍 Clique na imagem para ampliar</div></div>
+    </article>
+    <article class="step full">
+      <div class="step-content">
+        <div class="step-number"><div class="num">5</div><span class="step-label">Passo 5 • Salvar</span></div>
+        <h3>Salve o lançamento</h3>
+        <p>Revise servidor, evento, data e referência. Clique em <strong>Salvar</strong> para finalizar.</p><div class="highlight success">✅ <span>O lançamento fica registrado na frequência do servidor.</span></div>
+      </div>
+
+    </article>
+  </section>
+
+  <section class="resumo">
+    <div class="resumo-head">
+      <span style="font-size:28px">📌</span>
+      <div><h3>Resumo do fluxo</h3><p>Manutenção → Lançamento de Faltas → Incluir → servidor → evento → data/referência → Salvar.</p></div>
+    </div>
+    <div class="flow"><span class="flow-step">Manutenção</span><span class="flow-arrow">→</span><span class="flow-step">Lançamento de Faltas</span><span class="flow-arrow">→</span><span class="flow-step">Incluir</span><span class="flow-arrow">→</span><span class="flow-step">Servidor</span><span class="flow-arrow">→</span><span class="flow-step">Evento e data</span><span class="flow-arrow">→</span><span class="flow-step">Salvar</span></div>
+    <div class="highlight warn">⚠️ <span>Se lançar todas as faltas no começo do mês, a referência é preenchida automaticamente. Se houver outra referência aberta, pode ser preciso preencher mês e ano manualmente.</span></div>
+  </section>
+
+  <section class="faq">
+    <h2>Dúvidas frequentes</h2>
+    <p class="faq-sub">Perguntas sobre este evento específico.</p>
+    <div class="accordion">      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">Qual a diferença entre falta abonada e justificativa? <span>⌄</span></button>
+        <div class="acc-panel"><div class="acc-panel-inner">A abonada é lançada em Lançamento de Faltas. A justificativa (DH, plantão) é lançada no lápis do espelho.</div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">Preciso informar a referência? <span>⌄</span></button>
+        <div class="acc-panel"><div class="acc-panel-inner">Se houver outra referência aberta, sim. Lançando no começo do mês, o sistema costuma preencher automaticamente.</div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" onclick="toggleAcc(this)">Serve para folga eleição? <span>⌄</span></button>
+        <div class="acc-panel"><div class="acc-panel-inner">Use o evento específico de TRE ou folga. Veja as páginas correspondentes.</div></div>
+      </div></div>
+  </section>
+  <section class="cta-final">
+    <h3>Lançamento concluído?</h3>
+    <p>Confira a frequência do servidor e a referência do mês antes de fechar.</p>
+    <div class="cta-actions">
+      <button class="btn-white" onclick="shareGuide()">🔗 Copiar link do guia</button>
+      <a class="btn-ghost" href="index.html">← Todos os eventos</a>
+    </div>
+    <p style="margin-top:12px; font-size:12px; opacity:.9" id="shareFeedback"></p>
+  </section>
+
+</main>
+
+<div class="modal" id="modal">
+  <button class="modal-close" onclick="closeModal()" aria-label="Fechar">×</button>
+  <img id="modalImg" src="" alt="Imagem ampliada">
+</div>
+
+<footer class="footer">
+  Guia por evento • <strong>RH Digital</strong> • Prefeitura de Paraíso<br>
+  Material original: LANÇAMENTO DE FALTAS ABONADAS - TRE - FOLGAS E OUTROS.pdf<br>
+  Última atualização: Novembro de 2026 • Imagens extraídas do material original
+</footer>
+
+<script src="../assets/app.js"></script>
+</body>
+</html>
